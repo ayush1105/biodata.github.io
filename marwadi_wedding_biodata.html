@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Agrawal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .biodata-container {
+            width: 210mm;
+            min-height: 297mm;
+            background: linear-gradient(to bottom, #fff5f5, #ffffff);
+            border: 8px solid #8B0000;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative corners */
+        .corner-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #DAA520, #8B0000);
+            opacity: 0.2;
+        }
+
+        .corner-top-left {
+            top: -50px;
+            left: -50px;
+            border-radius: 0 0 100% 0;
+        }
+
+        .corner-top-right {
+            top: -50px;
+            right: -50px;
+            border-radius: 0 0 0 100%;
+        }
+
+        .corner-bottom-left {
+            bottom: -50px;
+            left: -50px;
+            border-radius: 0 100% 0 0;
+        }
+
+        .corner-bottom-right {
+            bottom: -50px;
+            right: -50px;
+            border-radius: 100% 0 0 0;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #DAA520;
+            position: relative;
+        }
+
+        .header::before,
+        .header::after {
+            content: '✦';
+            position: absolute;
+            color: #DAA520;
+            font-size: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .header::before {
+            left: 30px;
+        }
+
+        .header::after {
+            right: 30px;
+        }
+
+        .ganesh-title {
+            color: #DAA520;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .ganesh-symbol {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .main-name {
+            color: #FFD700;
+            font-size: 36px;
+            font-weight: bold;
+            margin-top: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Content Section */
+        .content {
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Photos Section */
+        .photo-section-single {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 220px;
+            border: 5px solid #8B0000;
+            border-radius: 10px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+        }
+
+        .photo-frame img {
+            width: 200px;
+  height: 250px;
+  object-fit: cover;
+  object-position: top center;
+        }
+
+        /* Section Headers */
+        .section-header {
+            background: linear-gradient(to right, #8B0000, #DC143C);
+            color: #FFD700;
+            padding: 12px 20px;
+            margin: 25px 0 15px 0;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(139, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .section-header::before,
+        .section-header::after {
+            content: '◆';
+            position: absolute;
+            color: #FFD700;
+            font-size: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .section-header::before {
+            left: 15px;
+        }
+
+        .section-header::after {
+            right: 15px;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            padding: 10px;
+            background: rgba(139, 0, 0, 0.05);
+            border-left: 4px solid #8B0000;
+            border-radius: 5px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #8B0000;
+            min-width: 140px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-label::before {
+            content: '♦';
+            color: #DAA520;
+            margin-right: 8px;
+            font-size: 12px;
+        }
+
+        .detail-value {
+            color: #333;
+            flex: 1;
+        }
+
+        /* Family Section */
+        .family-member {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(139, 0, 0, 0.05);
+            border-left: 4px solid #DAA520;
+            border-radius: 5px;
+        }
+
+        .family-member-title {
+            font-weight: bold;
+            color: #8B0000;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .family-member-title::before {
+            content: '◈';
+            color: #DAA520;
+            margin-right: 8px;
+        }
+
+        .family-member-details {
+            color: #555;
+            line-height: 1.6;
+            padding-left: 25px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #8B0000;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .contact-icon {
+            color: #8B0000;
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        .contact-value {
+            color: #333;
+        }
+
+        /* Decorative Elements */
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #8B0000, transparent);
+            margin: 20px 0;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .biodata-container {
+                box-shadow: none;
+                border-radius: 0;
+                page-break-after: always;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .biodata-container {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photos-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="biodata-container">
+        <!-- Decorative Corners -->
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="ganesh-title">|| श्री गणेशाय नमः ||</div>
+            <div class="ganesh-symbol">🕉️</div>
+            <div class="main-name">Ayush Agrawal</div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Photos Section -->
+            <div class="photo-section-single">
+            <div class="photo-frame">
+                <span><img src="ayush_pic.jpeg" alt="Profile Photo"></span>  
+            </div>
+        </div>
+
+            <!-- Personal Details -->
+            <div class="section-header">PERSONAL DETAILS</div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Date of Birth:</span>
+                    <span class="detail-value">11th May 1999</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Birth Time:</span>
+                    <span class="detail-value">Approx 2:05 PM</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Birth Place:</span>
+                    <span class="detail-value">Patna, Bihar</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Height:</span>
+                    <span class="detail-value">5'11"</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Complexion:</span>
+                    <span class="detail-value">Fair</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Gotra:</span>
+                    <span class="detail-value">Singhal</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Manglik:</span>
+                    <span class="detail-value">No</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Native Place:</span>
+                    <span class="detail-value">Dhanbad, Jharkhand</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Educational & Professional Details -->
+            <div class="section-header">EDUCATIONAL & PROFESSIONAL DETAILS</div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Qualification:</span>
+                    <span class="detail-value">B.Tech (Computer Science and Engineering)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">University:</span>
+                    <span class="detail-value"> Institute of Technology, Guru Ghasidas Vishwavidyalaya</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Occupation:</span>
+                    <span class="detail-value">Salaried</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Annual Income:</span>
+                    <span class="detail-value">₹ 11 Lakhs+</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hobbies:</span>
+                    <span class="detail-value">Singing, Cooking, Neusmatics</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Other Interests</span>
+                    <span class="detail-value">Travelling, Shooting</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Family Background -->
+            <div class="section-header">FAMILY BACKGROUND DETAILS</div>
+            
+            <div class="family-member">
+                <div class="family-member-title">Grandparents</div>
+                <div class="family-member-details">
+                    ♦ Grandfather (Paternal): Late Shri Om Prakash Agrawal<br>
+                    ♦ Grandmother (Paternal): Late Smt. Shakuntala Devi<br>
+                    ♦ Grandfather (Maternal): Late Shri Bhawani Lal Jain<br>
+                    ♦ Grandmother (Maternal): Smt. Shakuntala
+                </div>
+            </div>
+
+            <div class="family-member">
+                <div class="family-member-title">Parents</div>
+                <div class="family-member-details">
+                    ♦ Father: Late Shri Sanjay Agrawal<br>
+                    &nbsp;&nbsp;&nbsp;Occupation: Assistant Professor, LPU<br>
+                    ♦ Mother: Smt. Anju Agrawal<br>
+                    &nbsp;&nbsp;&nbsp;Occupation: Homemaker
+                </div>
+            </div>
+
+            <div class="family-member">
+                <div class="family-member-title">Siblings</div>
+                <div class="family-member-details">
+                    ♦ Brother: Akshat Agrawal Unmarried (Merchant Navy Officer)
+                </div>
+            </div>
+
+            <div class="family-member">
+                <div class="family-member-title">Bhua Ji</div>
+                <div class="family-member-details">
+                    ♦ Smt Sangeeta Agrawal<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Betul, Madhya Pradesh]<br>
+                    ♦ Smt Rita Dokania<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Sahibganj, Jharkhand]<br>
+                    ♦ Smt Sarita Kariwal<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Ghaziabad, Uttar Pradesh]<br>
+                </div>
+            </div>
+
+            <div class="family-member">
+                <div class="family-member-title">Mama Ji</div>
+                <div class="family-member-details">
+                    ♦ Shri Rajesh Jain<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Siliguri, West Bengal]<br>
+                    ♦ Shri Sanjay Jain<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Visakhapatnam, Andhra Pradesh]<br>
+                    ♦ Shri Niraj Jain<br>
+                    &nbsp;&nbsp;&nbsp;Residence: [Sahibganj, Jharkhand]<br>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Contact Information -->
+            <div class="contact-section">
+                <div class="section-header" style="margin-top: 0;">CONTACT INFORMATION</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">🏠 Residence:</span>
+                        <span class="contact-value">C-607 Officer City-2, Rajnagar Extension, Ghaziabad - 201017, Uttar Pradesh</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱 Mobile:</span>
+                        <span class="contact-value">+91 9873912233, +91 9931260165</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧 Email:</span>
+                        <span class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8af3e5fff8e4ebe7efcaefe7ebe3e6a4e9e5e7">11ayushagrawal@gmail.com</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
